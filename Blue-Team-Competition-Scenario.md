@@ -39,9 +39,15 @@ Before the competition starts, perform initial system checks and prepare your en
    sudo ./userkiller.sh <username_to_exclude>
    ```
    - Replace `<username_to_exclude>` with a username that should not be affected by the hardening process (typically, your competition admin account).
-   - This script will log out non-essential users, secure SSH configurations, update passwords, and set up necessary firewall rules.
+   - This script will log out non-essential users, secure SSH configurations, update passwords, set up necessary firewall rules, and **manage system services**.
 
-2. **Monitor Outputs**:
+2. **Manage System Services**:
+   - During the execution of `userkiller.sh`, you will be prompted to review the list of enabled and running system services.
+   - Enter the names of services you want to disable, separated by spaces, or press Enter to skip disabling any services.
+   - Review the selected services carefully to avoid accidentally disabling critical system services.
+   - The script will attempt to stop and disable the selected services and log the success or failure of each operation.
+   
+3. **Monitor Outputs**:
    - Observe the console output and `/var/log/userkiller.log` for any errors or confirmation messages indicating successful execution.
 
 ### Step 3: Establishing Periodic Checks with Croncheck.sh
@@ -78,7 +84,7 @@ Before the competition starts, perform initial system checks and prepare your en
    - Check the `/var/log/conchecker.log` file for detailed logs of the script's actions and any unauthorized connections detected.
 
 ### Step 5: Continuous Monitoring
-- Regularly check `/var/log/script_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, or firewall rules.
+- Regularly check `/var/log/script_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, firewall rules, **or disabled services**.
 - Monitor the `/var/log/conchecker.log` file for any unauthorized connection attempts detected by `conchecker.sh`.
 - Maintain vigilance on firewall logs and SSH access logs to detect any unauthorized attempts to access the server.
 
@@ -86,6 +92,7 @@ Before the competition starts, perform initial system checks and prepare your en
 - If you discover any security breaches, failed checks, or unauthorized connections, review the configurations and adjust the scripts as necessary.
 - Enhance firewall rules or SSH settings in response to the attack patterns observed.
 - Use `conchecker.sh` to promptly kill unauthorized processes and block the associated connections.
+- If you discover any **critical services that were accidentally disabled**, re-enable them using `systemctl start <service>` and `systemctl enable <service>`.
 - If `croncheck.sh` reports failures, investigate the cause and take appropriate actions:
   - If the backup user is missing or lacks sudo access, recreate the user with the necessary permissions.
   - If the SSH configuration file has been modified, review the changes, revert them if necessary, and ensure the immutable flag is set.
