@@ -33,22 +33,36 @@ Before the competition starts, perform initial system checks and prepare your en
 - Verify that SSH and the firewall are functioning.
 - Prepare the `allowed_ips.txt` with IPs and ports that should have access to prevent locking out your team or the judges.
 
-### Step 2: Deploying Userkiller.sh
+## Step 2: Deploying Userkiller.sh
 1. **Run userkiller.sh**:
    ```bash
    sudo ./userkiller.sh <username_to_exclude>
    ```
    - Replace `<username_to_exclude>` with a username that should not be affected by the hardening process (typically, your competition admin account).
-   - This script will log out non-essential users, secure SSH configurations, update passwords, set up necessary firewall rules, and **manage system services**.
+   - This script will log out non-essential users, secure SSH configurations, update passwords, set up necessary firewall rules, and manage system services.
 
-2. **Manage System Services**:
+2. **Monitor Outputs**:
+   - Observe the console output and `/var/log/userkiller.log` for any errors or confirmation messages indicating successful execution.
+
+3. **Manage System Services**:
    - During the execution of `userkiller.sh`, you will be prompted to review the list of enabled and running system services.
    - Enter the names of services you want to disable, separated by spaces, or press Enter to skip disabling any services.
    - Review the selected services carefully to avoid accidentally disabling critical system services.
    - The script will attempt to stop and disable the selected services and log the success or failure of each operation.
-   
-3. **Monitor Outputs**:
-   - Observe the console output and `/var/log/userkiller.log` for any errors or confirmation messages indicating successful execution.
+
+4. **Run System Updates**:
+   - After running `userkiller.sh`, it's important to update the system packages to ensure you have the latest security patches and bug fixes.
+   - Run the following commands to update the system:
+     ```bash
+     sudo apt update
+     sudo apt upgrade -y
+     ```
+   - The `apt update` command refreshes the package lists from the repositories, and `apt upgrade -y` upgrades all installed packages to their latest available versions.
+   - Monitor the output for any errors or prompts that may require your attention.
+   - Once the update process is complete, restart the system if necessary:
+     ```bash
+     sudo reboot
+     ```
 
 ### Step 3: Establishing Periodic Checks with Croncheck.sh
 1. **Configure cronline.txt**:
