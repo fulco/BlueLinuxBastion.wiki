@@ -11,6 +11,8 @@ Welcome to the Blue Linux Bastion Wiki! This resource is designed to provide det
 - [Usage Guidelines](#Usage-Guidelines)
 - [Troubleshooting](#Troubleshooting)
 - [Contributing](#Contributing)
+- [Blue Team Competition Scenario](
+https://github.com/fulco/BlueLinuxBastion/wiki/Blue-Team-Competition-Scenario)
 - [License](#License)
 - [Disclaimer](#Disclaimer)
 
