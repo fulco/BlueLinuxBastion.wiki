@@ -100,7 +100,11 @@ Replace `username_to_exclude` with the username of the current user's SSH connec
 
 ## Configuration
 
-- The `allowed_ips.txt` file should contain the allowed IP addresses and ports for SSH access.
+- The `allowed_ips.txt` file should contain the allowed IP addresses and ports in the followingformat:
+   ```
+   192.168.1.23 8080
+   192.168.1.45 22
+   ``` 
 - The `userkiller.sh` script sets the SSH port using the `$NEW_SSH_PORT` variable. By default, it is set to 2298. You can modify the value of `$NEW_SSH_PORT` in the script.
 - The `userkiller.sh` script logs its actions to the `/var/log/userkiller.log` file. You can change the log file path by modifying the `exec` command at the beginning of the script.
 - The `conchecker.sh` script uses the `allowed_ips.txt` file to determine allowed network connections. Ensure that this file exists and contains the appropriate IP addresses and ports.
