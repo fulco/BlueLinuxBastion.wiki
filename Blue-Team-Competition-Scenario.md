@@ -35,16 +35,17 @@ Before the competition starts, perform initial system checks and prepare your en
 - Verify that SSH and the firewall are functioning.
 - Prepare the `allowed_ips.txt` with IPs and ports that should have access to prevent locking out your team or the judges.
 
-## Step 2: Deploying Userkiller.sh
+### Step 2: Deploying Userkiller.sh
 1. **Run userkiller.sh**:
    ```bash
-   sudo ./userkiller.sh <username_to_exclude>
+   sudo ./userkiller.sh <username_to_exclude> [log_file_path]
    ```
    - Replace `<username_to_exclude>` with a username that should not be affected by the hardening process (typically, your competition admin account).
+   - (Optional) Specify the `log_file_path` to override the default log file location (`/var/log/userkiller.log`).
    - This script will log out non-essential users, secure SSH configurations, update passwords, set up necessary firewall rules, and manage system services.
 
 2. **Monitor Outputs**:
-   - Observe the console output and `/var/log/userkiller.log` for any errors or confirmation messages indicating successful execution.
+   - Observe the console output and the specified log file (default: `/var/log/userkiller.log`) for any errors or confirmation messages indicating successful execution.
 
 3. **Manage System Services**:
    - During the execution of `userkiller.sh`, you will be prompted to review the list of enabled and running system services.
@@ -86,7 +87,7 @@ Before the competition starts, perform initial system checks and prepare your en
      - Verifies that the backup user exists and has sudo access.
      - Checks if the SSH configuration file is unchanged and has the immutable flag set.
      - Checks if the firewall rules are unchanged based on the defined rules.
-   - If any of these checks fail, the script logs the failure in `/var/log/script_failure.log`.
+   - If any of these checks fail, the script logs the failure in `/var/log/croncheck_failure.log`.
 
 ### Step 4: Monitoring Network Connections with Conchecker.sh
 1. **Run conchecker.sh**:
@@ -116,7 +117,7 @@ Before the competition starts, perform initial system checks and prepare your en
    - Update the `allowed_ips.txt` file if necessary to include any additional IP addresses or ports that should be allowed.
 
 ### Step 6: Continuous Monitoring
-- Regularly check `/var/log/script_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, firewall rules, or disabled services.
+- Regularly check `/var/log/croncheck_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, firewall rules, or disabled services.
 - Monitor the `/var/log/conchecker.log` file for any unauthorized connection attempts detected by `conchecker.sh`.
 - Periodically run `rapidenum.sh` to perform network scans and identify any newly opened ports or services.
 - Maintain vigilance on firewall logs and SSH access logs to detect any unauthorized attempts to access the server.
