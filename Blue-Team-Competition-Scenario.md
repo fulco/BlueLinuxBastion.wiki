@@ -9,21 +9,23 @@
     - [Step 2: Deploying Userkiller.sh](#step-2-deploying-userkillersh)
     - [Step 3: Establishing Periodic Checks with Croncheck.sh](#step-3-establishing-periodic-checks-with-cronchecksh)
     - [Step 4: Monitoring Network Connections with Conchecker.sh](#step-4-monitoring-network-connections-with-concheckersh)
-    - [Step 5: Continuous Monitoring](#step-5-continuous-monitoring)
-    - [Step 6: Respond to Incidents](#step-6-respond-to-incidents)
-    - [Step 7: Post-Competition Review](#step-7-post-competition-review)
+    - [Step 5: Performing Network Scans with rapidenum.sh](#step-5-performing-network-scans-with-rapidenumsh)
+    - [Step 6: Continuous Monitoring](#step-6-continuous-monitoring)
+    - [Step 7: Respond to Incidents](#step-7-respond-to-incidents)
+    - [Step 8: Post-Competition Review](#step-8-post-competition-review)
   - [Conclusion](#conclusion)
 
 In this scenario, you are part of a blue team responsible for rapidly securing a Linux server during a security competition. The opposing red team will attempt to compromise your server, and your goal is to rapidly harden your system to prevent unauthorized access and maintain system integrity.
 
 ## Objective
 
-Secure the Linux server using the `userkiller.sh`, `croncheck.sh`, and `conchecker.sh` scripts from the BlueLinuxBastion project to mitigate potential attacks from the red team. Ensure the integrity of the system configuration and monitor for any unauthorized changes.
+Secure the Linux server using the `userkiller.sh`, `croncheck.sh`, `conchecker.sh`, and begin discovery with `rapidenum.sh` scripts from the BlueLinuxBastion project to mitigate potential attacks from the red team. Ensure the integrity of the system configuration, monitor for any unauthorized changes, and perform network scans to identify potential vulnerabilities.
 
 ## Prerequisites
 
 - You have root access to the Linux server.
 - UFW or iptables is installed on the server.
+- Nmap is installed on the server.
 - The Blue Linux Bastion scripts have been downloaded and made executable.
 
 ## Step-by-Step Usage
@@ -97,26 +99,43 @@ Before the competition starts, perform initial system checks and prepare your en
 2. **Review Logs**:
    - Check the `/var/log/conchecker.log` file for detailed logs of the script's actions and any unauthorized connections detected.
 
-### Step 5: Continuous Monitoring
-- Regularly check `/var/log/script_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, firewall rules, **or disabled services**.
+### Step 5: Performing Network Scans with rapidenum.sh
+1. **Run rapidenum.sh**:
+   ```bash
+   sudo ./rapidenum.sh <network_range>
+   ```
+   - Replace `<network_range>` with the network range you want to scan (e.g., 10.1.1.0/24).
+   - This script will perform network scans using Nmap to check for open ports associated with specific TCP and UDP services on the specified network range.
+
+2. **Review Scan Results**:
+   - The scan results will be saved in the `HostServices` directory, with separate files for each service scanned.
+   - Review the generated files to identify any open ports or services that may pose a security risk.
+
+3. **Adjust Firewall Rules**:
+   - Based on the scan results, consider adjusting the firewall rules to allow or block specific ports and services as needed.
+   - Update the `allowed_ips.txt` file if necessary to include any additional IP addresses or ports that should be allowed.
+
+### Step 6: Continuous Monitoring
+- Regularly check `/var/log/script_failure.log` to see if `croncheck.sh` encounters any issues with the backup user, SSH configuration, firewall rules, or disabled services.
 - Monitor the `/var/log/conchecker.log` file for any unauthorized connection attempts detected by `conchecker.sh`.
+- Periodically run `rapidenum.sh` to perform network scans and identify any newly opened ports or services.
 - Maintain vigilance on firewall logs and SSH access logs to detect any unauthorized attempts to access the server.
 
-### Step 6: Respond to Incidents
+### Step 7: Respond to Incidents
 - If you discover any security breaches, failed checks, or unauthorized connections, review the configurations and adjust the scripts as necessary.
 - Enhance firewall rules or SSH settings in response to the attack patterns observed.
 - Use `conchecker.sh` to promptly kill unauthorized processes and block the associated connections.
-- If you discover any **critical services that were accidentally disabled**, re-enable them using `systemctl start <service>` and `systemctl enable <service>`.
+- If you discover any critical services that were accidentally disabled, re-enable them using `systemctl start <service>` and `systemctl enable <service>`.
 - If `croncheck.sh` reports failures, investigate the cause and take appropriate actions:
   - If the backup user is missing or lacks sudo access, recreate the user with the necessary permissions.
   - If the SSH configuration file has been modified, review the changes, revert them if necessary, and ensure the immutable flag is set.
   - If the firewall rules have been altered, compare them with the expected rules and reconfigure the firewall accordingly.
 
-### Step 7: Post-Competition Review
+### Step 8: Post-Competition Review
 - After the competition, review all logs and script outputs to assess the effectiveness of your hardening measures.
 - Analyze any successful breaches or attempts and adjust your scripts for future competitions.
-- Evaluate the performance of `croncheck.sh` and `conchecker.sh` in detecting and responding to unauthorized changes and connections.
+- Evaluate the performance of `croncheck.sh`, `conchecker.sh`, and `rapidenum.sh` in detecting and responding to unauthorized changes, connections, and open ports.
 
 ## Conclusion
 
-Using the Blue Linux Bastion scripts, including `userkiller.sh`, `croncheck.sh`, and `conchecker.sh`, effectively increases your server's resilience against attacks in a competitive environment. By automating critical security tasks, ensuring continuous monitoring, actively identifying and responding to unauthorized connections, and regularly checking the integrity of system configurations, you can maintain a robust security posture throughout the competition.
+Using the Blue Linux Bastion scripts, including `userkiller.sh`, `croncheck.sh`, `conchecker.sh`, and `rapidenum.sh`, effectively increases your server's resilience against attacks in a competitive environment. By automating critical security tasks, ensuring continuous monitoring, actively identifying and responding to unauthorized connections, performing regular network scans, and regularly checking the integrity of system configurations, you can maintain a robust security posture throughout the competition.
