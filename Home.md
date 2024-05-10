@@ -54,7 +54,7 @@ This script is the main hardening script that performs the following tasks:
 - Updates the SSH daemon (sshd) to listen on a custom port (defined by `$NEW_SSH_PORT`)
 - Configures firewall rules using UFW (Uncomplicated Firewall) or iptables based on a specified input file
 - Creates a backup admin user with sudo access for emergency purposes
-- Logs script actions to a file for future reference and troubleshooting
+- Logs script actions to a file for future reference and troubleshooting (default log file: `/var/log/userkiller.log`, can be changed with an optional argument)
 - Generates the `croncheck.sh` script and `cronline.txt` file for periodic system checks
 - Manages system services by displaying enabled and running services and allowing the user to selectively disable non-needed services
 
@@ -90,9 +90,21 @@ The `rapidenum.sh` script is designed to perform network scans using Nmap to che
 
 - The `allowed_ips.txt` file should contain the allowed IP addresses and ports for SSH access.
 - The `userkiller.sh` script sets the SSH port using the `$NEW_SSH_PORT` variable. By default, it is set to 2298. You can modify the value of `$NEW_SSH_PORT` in the script.
-- The `userkiller.sh` script logs its actions to the `/var/log/userkiller.log` file. You can change the log file path by modifying the `exec` command at the beginning of the script.
-- The `conchecker.sh` script uses the `allowed_ips.txt` file to determine allowed network connections. Ensure that this file exists and contains the appropriate IP addresses and ports.
+- The `userkiller.sh` script logs its actions to the `/var/log/userkiller.log` file by default. You can change the log file path by providing an optional argument when running the script.
+- The `conchecker.sh` script uses the `allowed_ips.txt` file (example below) to determine allowed network connections. Ensure that this file exists and contains the appropriate IP addresses and ports.
+   ```bash
+     192.168.0.111 80
+     192.168.0.201 443
+   ```
 - The `rapidenum.sh` script requires a network range as a command-line argument. You can also modify the script to adjust the scanned ports and services based on your specific requirements.
+   ```bash
+     Usage: $0 [-d output_directory] [-s service1,service2,...] [-r rate] [-t timeout] network_range
+     -d output_directory  Specify the output directory for scan results (default: ./HostServices)
+     -s service1,service2,...  Specify the services to scan (default: all services)
+     -r rate  Specify the maximum packet rate (default: 1000)
+     -t timeout  Specify the timeout in seconds for each host (default: 600)
+       network_range  The network range to scan (e.g., 10.1.1.0/24)
+   ```
 
 ---
 
@@ -101,7 +113,14 @@ The `rapidenum.sh` script is designed to perform network scans using Nmap to che
 Follow these steps to deploy and utilize the scripts:
 1. Run `userkiller.sh` with a specified username to exclude from hardening operations:
    ```bash
-   sudo ./userkiller.sh username_to_exclude
+   sudo ./userkiller.sh username_to_exclude [log_file_path]
+   ```
+   - `username_to_exclude`: The username to exclude from hardening operations.
+   - `log_file_path` (optional): The path to the log file. If not provided, the default log file path `/var/log/userkiller.log` will be used.
+
+   Example:
+   ```bash
+   sudo ./userkiller.sh john /var/log/custom_userkiller.log
    ```
 2. Enter the new password for the users when prompted.
 3. The script will perform the hardening tasks, generate the `croncheck.sh` script and `cronline.txt` file, and display relevant information.
@@ -124,7 +143,7 @@ Follow these steps to deploy and utilize the scripts:
 If you encounter issues, verify the following:
 - The scripts are being run with root privileges.
 - The firewall and SSH configurations are correctly set according to the script specifications.
-- Logs are being generated as expected; consult `/var/log/userkiller.log`, `/var/log/croncheck_failure.log`, and `/var/log/conchecker.log` for details on any errors or operations.
+- Logs are being generated as expected; consult the specified log file (default: `/var/log/userkiller.log`), `/var/log/croncheck_failure.log`, and `/var/log/conchecker.log` for details on any errors or operations.
 - For the `conchecker.sh` script:
   - Ensure that the `allowed_ips.txt` file exists and contains the correct IP addresses and ports for allowed connections.
   - Check the `/var/log/conchecker.log` file for detailed logs of the script's actions and any errors encountered.
@@ -152,6 +171,3 @@ This project is released under the MIT License. Full details can be found in the
 The provided scripts make substantial changes to system configurations. It is strongly recommended to test them in a non-production environment before use on critical systems to understand their impact fully. Use these scripts responsibly and only on systems and networks you have permission to scan and modify.
 
 ---
-```
-
-These updated versions include the new `rapidenum.sh` script and its functionality in the overview, script descriptions, configuration, usage guidelines, and troubleshooting sections. The updated README.md and wiki page provide a comprehensive guide to using all the scripts in the Blue Linux Bastion project.
